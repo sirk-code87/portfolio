@@ -32,9 +32,15 @@ Restaurant operators rebuilt their upsell lists by hand every menu cycle. I chos
 
 A software group sold one connected suite while each acquired product ran its own integrations. I built a shared hub where products keep their own swap-in connectors, and put a low-risk reservations use case first, over commercial pressure for loyalty, so the architecture was proven before anything was sold on it. Handed over with the architecture demonstrated and adoption still open. *Restaurant ordering, 2025.*
 
+## Make trade-offs visible
+
+### [Scoring the roadmap when nearly all capacity is committed to customers](roadmap-scorecard/)
+
+Two parts of the business each brought a top five, with room for about three. I introduced a scorecard that weighed delivery confidence as much as value, and learned it could rank the work but not settle the conflict. *Restaurant ordering, 2025.*
+
 ## More to come
 
-Further studies on prioritisation and payments are being rewritten to the same standard and will be added here.
+Further studies are being rewritten to the same standard and will be added here.
 
 ## Reading notes
 
