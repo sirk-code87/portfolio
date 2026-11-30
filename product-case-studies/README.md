@@ -16,6 +16,10 @@ These are rewritten from my own notes. The original documents belong to those co
 
 A fraud rule was declining genuine guests, some up to eight times. I narrowed it live against reversal triggers agreed in advance. Blocks fell by about 95%, recovered booking value outweighed the added fraud exposure by more than a thousand to one, and early fraud warnings did not rise. *Hospitality commerce, 2026.*
 
+### [Killing my own quick win: 3DS exemptions](checkout-authentication-losses/)
+
+I proposed letting more card payments skip the extra bank check at checkout. The numbers showed Stripe already asked for every exemption the rules allow, so I killed my own idea in four days. *Hospitality commerce, 2026.*
+
 ## Ship lean, then listen
 
 ### [An upsell engine operators would trust with their margins](upsell-engine/)
