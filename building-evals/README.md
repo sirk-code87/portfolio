@@ -14,9 +14,13 @@ An eval is a test of how well something that makes a judgement makes it. I build
 
 ## Why I build them
 
+AI output is non-deterministic: the same prompt can give a different answer on the next run, and a change to a prompt or a model can shift behaviour in ways nobody sees by reading a few outputs. An eval turns that variation into a number, measured on a fixed set of cases, so I can tell whether a change made things better or worse before it ships.
+
+## What led me here
+
 On an earlier product, an AI coach for filing customer insights, I made a passing evaluation run mandatory before any prompt change. I then let it slip, one reasonable decision at a time: waived under delivery pressure, skipped for a small vocabulary change, dropped as a launch condition, and finally skipped by CI (the automated checks that run on every change), where a run with no API key looked the same as a run that passed. [The coach's evaluation write-up](../insight-coach/docs/evaluation.md) covers each step.
 
-The lesson I took was that a quality gate has to be cheap to run, impossible to skip quietly, and measured on cases nobody tuned it on. The method below is how I now build one.
+That made me look harder at how evals are built. A gate has to be cheap to run and impossible to skip quietly, and its numbers only mean something if the cases are labelled and scored with care. The method below is how I now build one.
 
 ## The method
 
