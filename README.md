@@ -43,8 +43,9 @@ Each study runs problem, solution and impact: how I found the problem, how I cho
 - [**Killing my own quick win: 3DS exemptions**](product-case-studies/checkout-authentication-losses/): I proposed letting more card payments skip the extra bank check at checkout. The numbers showed Stripe already asked for every exemption the rules allow and about half the failing value sat above the limits, so I killed my own idea in four days, before it reached the roadmap.
 - [**An upsell engine operators would trust with their margins**](product-case-studies/upsell-engine/): restaurant operators lost a working day or more every menu cycle building upsell lists by hand. I chose a machine learning engine that learned from real orders, and when the pilot showed operators wouldn't trust a black box, the second release gave them an audit trail and their own rules. Average transaction value rose 8% to 12% against control groups.
 - [**An integration hub that products would choose to use**](product-case-studies/integration-hub/): a software group sold one connected suite, but each acquired product ran its own integrations. I designed a shared hub where products keep their own swap-in connectors, named adoption as the real risk, and proved the architecture on a low-risk reservations use case before anything was sold on it.
+- [**Scoring the roadmap when nearly all capacity is committed to customers**](product-case-studies/roadmap-scorecard/): two parts of the business each brought their own top five, with room for about three. I introduced a scorecard that weighed delivery confidence as much as value, giving one ranked roadmap the whole business could see, and learned that a scorecard can't settle a disagreement about goals.
 
-More studies on prioritisation and payments are being added.
+More studies are being added.
 
 ## How some of them connect
 
