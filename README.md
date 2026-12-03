@@ -25,7 +25,7 @@ A working collection of things I've built and shipped as a hands-on product mana
 | 🗺️ | [**ai-product-blueprint**](ai-product-blueprint/) | The reusable design behind pm-agent-os, for any AI agent: which tool owns which fact, the playbook from signal to spec, a draft-only agent team, and Obsidian as knowledge base and task system. | [Playbook](ai-product-blueprint/docs/product-playbook.md) · [Workflow](ai-product-blueprint/docs/workflow.md) · [Agent team](ai-product-blueprint/docs/agent-team.md) |
 | 🧪 | [**building-evals**](building-evals/) | How I build evals for AI agents and automated checks, worked through the grader that decides whether a case study here can go public: it misses at most one in eight planted faults, where a judge reading the text alone misses about half. | [Method](building-evals/README.md#the-method) · [Results](building-evals/README.md#results) · [The gate that eroded](insight-coach/docs/evaluation.md) |
 
-Each tool write-up follows the same shape: **problem → who it was for → what it does → decisions → build log → what I'd do differently.** The build logs are written up from dated decision records and include the reversals. The blueprint is a design document and covers the four parts of the system instead. New builds are added as they ship.
+Each tool write-up follows the same shape: **problem → who it was for → what it does → decisions → build log → what I'd do differently.** The build logs are reconstructed to the month and include the reversals. The blueprint is a design document and covers the four parts of the system instead. New builds are added as they ship.
 
 ## Open-source tools
 
