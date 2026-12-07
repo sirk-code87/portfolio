@@ -25,6 +25,10 @@ I made each decision, risk and open question its own note, with a fixed set of p
 - Agents could proceed on two-way doors by marking a default as proposed, and stopped on one-way doors (writes to systems of record, secrets, merges, deploys) until I authorised them.
 - More files to keep valid. A consolidation pass on note properties found the emitters (the scripts that log events) had drifted from the standard; afterwards 3,050 files validated with zero warnings.
 
+## See also
+
+[work-event-log](../../../work-event-log/): how these records and the event log work together, and what draws on them.
+
 ## Date
 
 August 2026 (risk notes, question notes, decision notes); session-time capture September 2026
