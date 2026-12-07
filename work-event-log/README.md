@@ -9,13 +9,33 @@
 
 | My role | Built for | Runs on | Status |
 |---|---|---|---|
-| Designed the layer, set its rules and made the calls; AI agents wrote the scripts and tests under my review | My weekly report to leadership, and the daily plan that protects my weekly commitments | Node scripts, Claude Code skills and agents, an Obsidian vault | First built inside [pm-agent-os](../pm-agent-os/); since built again as a template for any company, with 84 tests passing on invented data |
+| Product owner and designer: set the problem, the rules and the trade-offs; AI agents wrote the scripts and tests under my review | The leadership team reading my weekly report, and me as the person accountable for it | Node scripts, Claude Code skills and agents, an Obsidian vault | First built inside [pm-agent-os](../pm-agent-os/), where it became the live path for the report; since built again as a template for any company, with 84 tests passing on invented data |
 
-Most of my work leaves a trace: a decision recorded, a task closed, a code change merged, an outcome agreed in a meeting. The work-event log captures each one as a single short, factual line at the moment it happens. My weekly report reads from it, and so does the morning plan that protects time for the week's commitments. This piece covers how it works: the event format that every part builds against, what writes to the log, what reads it, and the weekly loop that ties them together.
+A weekly report to leadership is a product with a demanding customer. The leadership team uses it to see what moved, what is stuck and where they need to step in. Every claim in it has to be one they can act on. I treated the report that way when AI drafting started to break that trust, and the work-event log is what I built: every piece of my work captured once, as a fact, when it happens, with the report built only from those facts.
 
-## Why it exists
+## The problem
 
-My first AI-drafted weekly report summarised daily notes that were themselves AI summaries. An audit found invented figures and verbs that grew at each step, so "discussed" became "agreed". [Decision record 0001](../pm-agent-os/docs/decisions/0001-event-log-over-summarise-twice.md) covers the audit and the choice I made: capture facts once, where they happen, and build the report only from those facts.
+My first AI-drafted report summarised daily notes that were themselves AI summaries. When I audited a draft against its sources, the highest-stakes lines were the least reliable: figures that appeared nowhere, two topics merged into one, old news reported as new, and verbs that grew at each step, so "discussed" became "agreed". [Decision record 0001](../pm-agent-os/docs/decisions/0001-event-log-over-summarise-twice.md) covers the audit.
+
+A report like that costs more than a correction. Once a reader finds one inflated line, they discount every line. Tighter instructions to the model couldn't fix it, because each summary lost the link to its source. The fix had to be structural.
+
+## Who it serves
+
+| User | What they need from it |
+|---|---|
+| The leadership team | Claims they can act on, written in plain English. Problems raised in the week they bite. A clear ask when they need to decide something |
+| Me | No extra admin to feed it. My own words leading the report. A check that the week's commitments got real time |
+
+The second row matters as much as the first. A record that needs a separate habit to keep up decays within weeks, so capture had to ride on work I was already doing.
+
+## The product decisions
+
+1. **Capture facts at the source, once.** Each event is written when the work happens: a decision saved, a task closed, a code change merged, a meeting processed. It's one factual sentence linked back to where it came from. The trade-off is coverage: anything not logged is invisible to the report. I accepted that, because a short true report serves the reader better than a full doubtful one, and the gap pushed me to make decision logging a habit.
+2. **Lean towards leaving things out.** An event counts as notable only when it moves something forward or puts it at risk, and the effect reaches past my own desk: to money or an outcome, to another team or a customer, or to a date someone is relying on. A borderline case is routine. A notable event logged as routine costs me one click to promote. An inflated one costs the reader's trust in the whole report.
+3. **Code picks and the model only words it.** Selection is a fixed set of rules on each event's fields, so the same week always gives the same skeleton. The model writes the sentences under a verb ceiling: no clause may claim more than its event says. A second model, which never saw the drafting, checks every clause against the events.
+4. **The owner's voice leads.** After the first live run, about 68% of the draft came from mechanical events such as code merges, while my dictated status updates were 8% of the log. The report read like a changelog. I added a source gate: only my dictated status can headline a win, and automatic wins sit underneath it as evidence. Problems still surface whatever their source.
+5. **Make the report an accountability tool as well as a record.** The weekly status update also names three to five focus projects. Each morning, the daily plan proposes one protected hour for a focus project with no work yet that week. At report time, a commitment with no work and no protected hour is raised with me before the report goes out.
+6. **Nothing is final until I approve it.** A continuity check flags a project whose line repeats last week's, contradicts it, or jumps to "done" with nothing in between. I decide each flag. The record of what has been reported moves only when I approve, so a rejected draft changes nothing.
 
 ## How it works
 
@@ -35,13 +55,9 @@ flowchart LR
     focus --> morning["Morning plan"]
 ```
 
-The log has three layers, each with one job.
-
-- **Capture.** Scripts, skills and a hook (a check that runs automatically when a decision note is saved) each write events through one shared helper. The helper checks every event against the agreed fields and refuses any that don't fit, so a malformed event never reaches the log.
-- **Store.** One file where lines are only ever added. Past months move to an archive. A watermark, the time of the last event already reported, means each report reads only what is new.
-- **Consume.** The weekly report and the morning plan read the log. Code decides what goes where. A model writes the sentences, and a second model that never saw the drafting checks them.
-
-## The event
+- **Capture.** Scripts, skills and a hook (a check that runs automatically when a decision note is saved) write events through one shared helper. The helper refuses any event that doesn't match the agreed fields, so a malformed event never reaches the log. Each kind of fact has one writer, so nothing is counted twice. The chat and email adapters fetch only what I wrote, because other people's claims are theirs to report.
+- **Store.** One file where lines are only ever added. A watermark, the time of the last event already reported, means each report reads only what is new.
+- **Consume.** The weekly report and the morning plan. [The architecture page](docs/architecture.md) shows how the report picks, and the weekly loop in sequence.
 
 Every event is one line with the same fields. This one is invented:
 
@@ -59,54 +75,22 @@ Every event is one line with the same fields. This one is invented:
 }
 ```
 
-Three fields do most of the work. Polarity sends the event to a report section. Significance decides whether it can reach the draft at all. The main verb in the summary is the strongest word the report may use for it, so an event that says "agreed" can never be reported as "launched". [The contract](docs/contract.md) lists every field and the rules for changing them.
+Polarity picks the report section, significance decides whether the event can reach the draft, and the summary's main verb caps how strongly the report may describe it. [The contract](docs/contract.md) covers every field, who writes what, and the rules for changing it.
 
-## What writes to the log
+## What changed
 
-| Where the work happens | What writes the event | Usual event |
-|---|---|---|
-| A working session | The end-of-session log, where I set the significance myself | Decisions, wins, blockers |
-| The weekly status update | The status skill, from my dictation | Status updates |
-| A decision note | The hook that runs when the note is saved | Decisions |
-| A meeting | The end-of-day meeting step | Meeting outcomes |
-| Tasks | A script that reads each task's created and completed dates | Tasks created and completed |
-| Code | A script that checks GitHub for merged pull requests | Merges |
-| Chat and email | One adapter per tool, then an end-of-day model that picks what counts | Depends on the message |
+- The report moved onto the log and stayed there. Later drafts show the checker cutting figures that had no event behind them.
+- Five agents that scanned notes and email at report time were retired, along with the daily-note dependency that let inflation in.
+- A quiet week now produces a short report that says "Clean week" and "Nothing to escalate". The report never invents a problem to fill a section.
+- Every pipeline I built afterwards started from a log or a ledger.
 
-Two rules keep the log honest. Each kind of fact has one writer: meeting processing leaves decisions to the decision hook, so a decision is never counted twice. And the chat and email adapters only fetch what I wrote, because other people's claims are theirs to report.
+Measured: the first build passed 32 capture tests and 16 report tests, and was built and tested in under a week. Not yet measured: report fidelity as a number. The evidence is the checker's cuts and my own review of each draft.
 
-## The significance bar
+## Taking it to the next company
 
-An event counts as notable when it moves something forward or puts it at risk, and the effect reaches past my own desk: to money or an outcome, to another team or a customer, or to a date someone is relying on. Everything else is routine, and a borderline case is treated as routine. I chose that bias on purpose. A notable event logged as routine costs me one click to promote it from the candidates list. An inflated one costs the reader's trust in the whole report.
+I built a new version as a template for any company, on the same design rules. The choices that differ between companies are settings, and each work tool plugs in through one adapter written to a shared interface. Its 84 tests run on invented data, with one case per routing rule.
 
-I set the bar myself for events I log by hand. For saved decisions and code merges a smaller model applies it, and with no model available the event is logged as routine. Task events are always routine.
-
-## What reads the log
-
-### The weekly report
-
-Code makes every selection, in fixed steps. It takes the events since the watermark, groups them under the week's focus projects, routes them by polarity, keeps the notable ones and applies a source gate. Under the source gate, only my dictated status can headline a win. Automatic wins stay underneath it as supporting evidence. I added the gate after the first live run, where about 68% of the draft came from mechanical events such as code merges while my dictated updates were 8% of the log. Problems route whatever their source, so a blocker found by a script still reaches the report.
-
-A model then writes the sentences under three rules: no verb stronger than its event, plain English a reader outside product can follow, and every clause traced to an event. A checker that starts with no access to the drafting compares the draft with the events and lists anything they don't support. The watermark moves only when I approve the report.
-
-A continuity check compares each project's line with its previous two weeks. It sorts verbs into four tiers (exploring, progressed, settled, done) and flags three patterns: the same words as last week, "done" last week but "exploring" now, and two weeks of exploring followed by "done" with no event in between that settles it. It only flags, and I decide each one.
-
-### The weekly loop
-
-The status update does a second job: it sets the week's three to five focus projects. Each morning the start-of-day routine looks for a focus project with no recorded work that week and proposes one protected hour on the calendar for it. When I run the report, any focus project with no events and no protected hour is pointed out to me, outside the report. So a weekly commitment is defended each morning and accounted for each week. [The architecture page](docs/architecture.md#2-the-weekly-loop) has the full sequence.
-
-## The template rebuild
-
-I built a new version as a template for any company, on the same design rules. The choices that differ between companies are settings:
-
-- **Tool slots.** The chat, email, code and product tools are named in one table and swapped there.
-- **One adapter interface.** Each adapter fetches only my own messages, skips anything already logged, works out how far back to look from the last event it logged, trims message text, and hands a list of candidates to the end-of-day step. Running it twice logs nothing twice.
-- **A timezone setting**, so an event near midnight lands in the right week.
-- **Invented test data.** The report's test file must cover eight cases, from an automatic win the source gate must demote to an event at the watermark that must be left out.
-
-The first build had 32 capture tests and 16 report tests. The template has 84, across the capture scripts, the adapters, the decision hook and the report's selection code.
-
-Measured: the rules behave as written, on invented data. Not yet measured: whether the report skills draft a report I would send, at a company where they haven't run.
+Not yet measured: whether the template's report skills draft a report I would send, at a company where they haven't run.
 
 ## What I'd do differently
 
@@ -116,4 +100,4 @@ Measured: the rules behave as written, on invented data. Not yet measured: wheth
 
 ## About this piece
 
-This folder documents the design: architecture, the event contract and lessons. The template and its code are private.
+This folder documents the design: the product decisions, the architecture, the event contract and lessons. The template and its code are private.

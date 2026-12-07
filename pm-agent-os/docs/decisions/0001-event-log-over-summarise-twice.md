@@ -29,6 +29,10 @@ I chose to capture facts once, at source, and build the report only from those f
 - I kept a throwaway stopgap for the weeks between the old pipeline and cut-over.
 - Every later pipeline (call insights, CRM sync, overnight runner) started from a log or a ledger.
 
+## See also
+
+[work-event-log](../../../work-event-log/): the full design, from the event format to the weekly loop.
+
 ## Date
 
 July 2026
