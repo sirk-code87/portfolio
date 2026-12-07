@@ -24,14 +24,14 @@ I chose to capture facts once, at source, and build the report only from those f
 ## Consequences
 
 - Built and tested in under a week: 32 capture tests and 16 report-side tests. It became the live path for the report, and later reports show the checker cutting unlogged figures.
-- 4,470 events logged by handover.
+- It stayed the live path for the report until handover.
 - Anything not logged is invisible to the report. That pushed me to make decision and session logging habitual, and meant a quiet week produces a short report.
 - I kept a throwaway stopgap for the weeks between the old pipeline and cut-over.
 - Every later pipeline (call insights, CRM sync, overnight runner) started from a log or a ledger.
 
 ## See also
 
-[work-event-log](../../../work-event-log/): the full design, from the event format to the weekly loop.
+[work-records](../../../work-records/): the full design, from the event format to the weekly loop.
 
 ## Date
 

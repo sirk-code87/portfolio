@@ -21,13 +21,13 @@ I made each decision, risk and open question its own note, with a fixed set of p
 
 ## Consequences
 
-- 1,177 decision records, 106 risk records and 65 question records by handover.
+- Decisions, risks and questions became the default way to record work across every project, through to handover.
 - Agents could proceed on two-way doors by marking a default as proposed, and stopped on one-way doors (writes to systems of record, secrets, merges, deploys) until I authorised them.
-- More files to keep valid. A consolidation pass on note properties found the emitters (the scripts that log events) had drifted from the standard; afterwards 3,050 files validated with zero warnings.
+- More files to keep valid. A consolidation pass on note properties found the emitters (the scripts that log events) had drifted from the standard; afterwards every file validated with zero warnings.
 
 ## See also
 
-[work-event-log](../../../work-event-log/): how these records and the event log work together, and what draws on them.
+[work-records](../../../work-records/): how these records and the event log work together, and what draws on them.
 
 ## Date
 

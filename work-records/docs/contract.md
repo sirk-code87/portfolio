@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="../README.md">← work-event-log</a> ·
+  <a href="../README.md">← work-records</a> ·
   <a href="architecture.md">Architecture</a>
 </p>
 

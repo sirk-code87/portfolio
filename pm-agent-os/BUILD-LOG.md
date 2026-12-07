@@ -117,7 +117,7 @@ About 68% of the first draft came from mechanical events while dictated updates 
 Specification passes by the product and engineering lenses fed the overnight runner directly.
 
 ### 2026-07  Gave each session its own note; consolidated the note properties
-Emitters (the scripts that log events) had drifted from the metadata standard; afterwards 3,050 files validated with zero warnings.
+Emitters (the scripts that log events) had drifted from the metadata standard; afterwards every file validated with zero warnings.
 
 ### 2026-07  Added chat and email as event sources
 A backward-compatible addition to the list of allowed source values, so no version bump.

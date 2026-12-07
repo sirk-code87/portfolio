@@ -6,7 +6,7 @@
   <a href="../pm-agent-os/docs/decisions/0001-event-log-over-summarise-twice.md">The report that started it</a>
 </p>
 
-# work-event-log
+# work-records
 
 | My role | Built for | Runs on | Status |
 |---|---|---|---|
