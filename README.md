@@ -8,6 +8,7 @@
   <a href="insight-relay/">insight-relay</a> ·
   <a href="pm-agent-os/">pm-agent-os</a> ·
   <a href="building-evals/">building-evals</a> ·
+  <a href="work-records/">work-records</a> ·
   <a href="https://github.com/sirk-code87/simphony-sts-harness">simphony-sts-harness</a> ·
   <a href="product-case-studies/">case studies</a>
 </p>
@@ -24,6 +25,7 @@ A working collection of things I've built and shipped as a hands-on product mana
 | 🧭 | [**pm-agent-os**](pm-agent-os/) | My own AI workspace for day-to-day product work: agents that read, draft and keep the record, with every outgoing message held for my approval. | [Architecture](pm-agent-os/docs/architecture.md) · [Decisions](pm-agent-os/docs/decisions/) · [Build log](pm-agent-os/BUILD-LOG.md) |
 | 🗺️ | [**ai-product-blueprint**](ai-product-blueprint/) | The reusable design behind pm-agent-os, for any AI agent: which tool owns which fact, the playbook from signal to spec, a draft-only agent team, and Obsidian as knowledge base and task system. | [Playbook](ai-product-blueprint/docs/product-playbook.md) · [Workflow](ai-product-blueprint/docs/workflow.md) · [Agent team](ai-product-blueprint/docs/agent-team.md) |
 | 🧪 | [**building-evals**](building-evals/) | How I build evals for AI agents and automated checks, worked through the grader that decides whether a case study here can go public: it misses at most one in eight planted faults, where a judge reading the text alone misses about half. | [Method](building-evals/README.md#the-method) · [Results](building-evals/README.md#results) · [The gate that eroded](insight-coach/docs/evaluation.md) |
+| 📒 | [**work-records**](work-records/) | Product work as small structured facts: decisions, risks, open questions, work logs and status updates, each captured once where it happens and drawn on by project pages, steering pre-reads, AI agents and the weekly report. | [Architecture](work-records/docs/architecture.md) · [The event contract](work-records/docs/contract.md) · [Atomic records](pm-agent-os/docs/decisions/0007-atomic-decision-records.md) |
 
 Each tool write-up follows the same shape: **problem → who it was for → what it does → decisions → build log → what I'd do differently.** The build logs are reconstructed to the month and include the reversals. The blueprint is a design document and covers the four parts of the system instead. New builds are added as they ship.
 
